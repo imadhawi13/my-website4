@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROWD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Admin login icon top-right -->
+    <div class="admin-login-icon" id="adminIcon" onclick="showAdminLogin()">🛠️ Admin</div>
+
+    <!-- Employee login icon -->
+    <div class="employee-login-icon" id="empIcon" onclick="showEmployeeLogin()">👤 Employee</div>
+
+    <!-- Employee login modal -->
+    <div class="employee-login-modal" id="employeeLogin">
+        <h2>Employee Login</h2>
+        <input type="text" id="empName" placeholder="Your Name">
+        <input type="password" id="empCode" placeholder="Your Code">
+        <button onclick="employeeLogin()">Login</button>
+        <button onclick="hideEmployeeLogin()">Close</button>
+    </div>
+
+    <!-- Admin login modal -->
+    <div class="admin-login-modal" id="adminLogin">
+        <h2>Admin Login</h2>
+        <input type="password" id="adminPassword" placeholder="Password">
+        <button onclick="adminLogin()">Login</button>
+        <button onclick="hideAdminLogin()">Close</button>
+    </div>
+
+    <!-- Admin panel -->
+    <div class="admin-panel" id="adminPanel">
+        <h2>Admin Panel</h2>
+        <div>
+            <button onclick="showWindow('schedule')">Schedule</button>
+            <button onclick="showWindow('events')">Events</button>
+            <button onclick="showWindow('reports')">Reports</button>
+            <button onclick="showWindow('employees')">Employees</button>
+            <button onclick="showWindow('settings')">Settings</button>
+        </div>
+        <div id="windowContent" class="window-content"></div>
+    </div>
+
+    <!-- Employee panel -->
+    <div class="employee-panel" id="employeePanel">
+        <h2 id="empWelcome"></h2>
+        <div id="empSchedule"></div>
+        <div id="empEvents"></div>
+        <div id="empReports">
+            <h3>Send Report</h3>
+            <textarea id="reportText" placeholder="Enter your report..."></textarea>
+            <button onclick="sendReport()">Send</button>
+        </div>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

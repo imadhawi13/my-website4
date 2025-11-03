@@ -1,0 +1,55 @@
+/* Global */
+body, html { margin:0; padding:0; font-family: 'Arial', sans-serif; color: #fff; overflow-x:hidden; }
+
+/* Background glow river */
+.background {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: linear-gradient(45deg, #0f2027, #203a43, #2c5364);
+    background-size: 600% 600%;
+    animation: river 30s ease infinite;
+    z-index:-1;
+}
+@keyframes river {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Icons */
+.admin-login-icon, .employee-login-icon {
+    position: fixed; font-size:2em; cursor:pointer; transition:0.3s;
+}
+.admin-login-icon { top:20px; right:20px; }
+.employee-login-icon { top:50%; left:50%; transform:translate(-50%,-50%); animation: float 3s ease-in-out infinite; }
+@keyframes float {
+    0%,100%{transform:translate(-50%, -50%) translateY(-5px);}
+    50%{transform:translate(-50%, -50%) translateY(5px);}
+}
+.admin-login-icon:hover, .employee-login-icon:hover { transform:scale(1.3); }
+
+/* Modals */
+.employee-login-modal, .admin-login-modal {
+    position: fixed; top:50%; left:50%; transform:translate(-50%, -50%);
+    background: rgba(20,20,30,0.95); padding:30px; border-radius:15px;
+    box-shadow: 0 0 30px #00ffff; display:flex; flex-direction:column; align-items:center; z-index:10; display:none;
+}
+.employee-login-modal input, .admin-login-modal input {
+    margin:10px 0; padding:10px; border-radius:10px; border:none; width:200px;
+}
+.employee-login-modal button, .admin-login-modal button {
+    margin-top:10px; padding:10px 20px; border:none; border-radius:10px; background:#00ffff; color:#000; font-weight:bold; cursor:pointer; transition:0.3s;
+}
+.employee-login-modal button:hover, .admin-login-modal button:hover { background:#00ffd5; }
+
+/* Panels */
+.admin-panel, .employee-panel { display:none; padding:20px; }
+.admin-panel button { margin:5px; padding:10px; border-radius:10px; border:none; background:#00ffff; cursor:pointer; transition:0.3s; }
+.admin-panel button:hover { background:#00ffd5; }
+.window-content { margin-top:20px; }
+
+/* Reports */
+textarea { width:100%; height:80px; border-radius:10px; padding:10px; border:none; }
+
+/* Glowy effect */
+h2,h3,button,input { text-shadow: 0 0 10px #00ffff; }
